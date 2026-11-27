@@ -58,6 +58,7 @@ LOCAL_OPS = {
     'policy_locomotion': ('policy_locomotion.py', 1500),
     'policy_walk': ('policy_walk_video.py', 1500),
     'viewport_dom': ('viewport_dom.py', 120),
+    'walk_plan': ('walk_plan_op.py', 150),
     'projection_render': ('sovereign_projection.py', 1500),
     'tv_episode': ('tv_episode.py', 1500),
 }
@@ -163,6 +164,7 @@ def _asimov_agent(args):
         'onnx_locomotion': (SCRIPTS / 'policy_locomotion.py').exists() and bool(pkg),
         'qpos_viewport': (ROOT / 'webgl' / 'qpos_viewer.html').exists(),
         'viewport_dom': (SCRIPTS / 'viewport_dom.py').exists(),
+        'walk_plan': (SCRIPTS / 'walk_plan_op.py').exists(),
         'head_viewport': (SCRIPTS / 'head_viewport.py').exists(),
         'head_dom': (SCRIPTS / 'viewport_dom.py').exists(),
         'publish': (SCRIPTS / 'publish_docs.py').exists(),
@@ -487,5 +489,12 @@ def register(ctx):
             'physics': {'type': 'boolean'}, 'publish': {'type': 'boolean'},
             'path': {'type': 'string'}, 'legacy': {'type': 'boolean'},
             'name': {'type': 'string'}, 'chain': {'type': 'array'},
+            'digest': {'type': 'object', 'description': 'op=walk_plan: viewport_dom output to plan from.'},
+            'url': {'type': 'string', 'description': 'op=walk_plan: page to read once (GET) when no digest.'},
+            'goal': {'type': 'string', 'description': 'op=walk_plan: what the human wants to do on the page.'},
+            'plan': {'type': 'object', 'description': 'op=walk_plan action=seal|check|record: an ae.walk/0.1 plan.'},
+            'decision': {'type': 'object', 'description': 'op=walk_plan action=record: the page APPROVED/REFUSED receipt.'},
+            'endpoint': {'type': 'string', 'description': 'CDP endpoint for viewport_dom / walk_plan.'},
+            'match': {'type': 'string', 'description': 'CDP page target match for viewport_dom / walk_plan.'},
         }, 'required': []},
     )

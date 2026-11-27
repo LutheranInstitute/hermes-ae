@@ -1,3 +1,15 @@
+## Unreleased · branch `walk-plan`
+
+- Added `ae({op:"walk_plan"})`: the bridge to the on-page Asimov walker
+  (`<asimov-walker>`, LutheranInstitute/asimov-walker). Builds a deterministic
+  `ae.walk/0.1` tour (≤ 8 steps, ES first) from a `viewport_dom` digest, a CDP
+  `endpoint`, or a `url` (one read-only GET), sealed with a sha-256 receipt
+  (`WALK://PLAN`, state `AWAITING_APPROVAL`) chained into the unified ae ledger.
+  The page runs it only after a human press-and-hold and returns an
+  APPROVED/REFUSED receipt. Actions: `seal`, `check`, `record`, `chain`.
+  stdlib only, no model calls, no clicks/typing/network writes.
+  Same module as the standalone Hermes plugin `hermes-asimov-walker`.
+
 ## 3.18.0
 
 - Made the native Asimov head viewport DOM aware. `ae({op:"head", action:"dom"})`
